@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пик 1988 — Крафтовое пиво из Алматы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #C9A96E; --gold-light: #DCC390; --gold-dark: #A68B4B;
+            --dark: #0A0A0A; --darker: #050505; --charcoal: #1A1A1A;
+            --light: #F5F0E8; --cream: #FAF7F2; --text: #2A2A2A; --text-light: #6B6B6B;
+            --border: rgba(201, 169, 110, 0.2);
+        }
+        body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, .logo { font-family: 'Cormorant Garamond', serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; transition: all 0.4s; }
+        nav.scrolled { background: rgba(10,10,10,0.95); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 600; color: #fff; text-decoration: none; letter-spacing: 3px; text-transform: uppercase; position: relative; }
+        .logo::after { content: '1988'; position: absolute; top: -8px; right: -35px; font-size: 0.6rem; color: var(--gold); font-family: 'Inter', sans-serif; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 3rem; list-style: none; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.4s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .cart-btn { background: transparent; color: var(--gold) !important; border: 1px solid var(--gold); padding: 0.7rem 1.8rem; border-radius: 0; font-weight: 500 !important; display: flex; align-items: center; gap: 0.8rem; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; }
+        .cart-btn:hover { background: var(--gold); color: var(--dark) !important; }
+        .cart-count { background: var(--gold); color: var(--dark); width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; font-family: 'Inter', sans-serif; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+        .hero { min-height: 100vh; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.7) 100%), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; position: relative; padding: 0 2rem; }
+        .hero::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px; background: linear-gradient(to top, var(--cream), transparent); }
+        .hero-content { max-width: 900px; position: relative; z-index: 2; animation: fadeInUp 1.2s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-elevation { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        .hero-elevation::before, .hero-elevation::after { content: ''; width: 60px; height: 1px; background: var(--gold); opacity: 0.5; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 7rem); font-weight: 300; line-height: 1; margin-bottom: 1.5rem; letter-spacing: 4px; }
+        .hero h1 span { display: block; font-size: 0.35em; font-weight: 400; letter-spacing: 8px; color: var(--gold); margin-top: 1rem; font-family: 'Inter', sans-serif; }
+        .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: rgba(255,255,255,0.7); margin-bottom: 3rem; font-weight: 300; }
+        .hero-btns { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 1rem 3rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transition: all 0.4s; cursor: pointer; border: none; display: inline-block; position: relative; overflow: hidden; }
+        .btn-primary { background: var(--gold); color: var(--dark); }
+        .btn-primary::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s; }
+        .btn-primary:hover::after { left: 100%; }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 15px 40px rgba(201, 169, 110, 0.3); }
+        .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(201, 169, 110, 0.05); }
+        .scroll-hint { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+        .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s infinite; }
+        @keyframes scrollPulse { 0%, 100% { opacity: 0.3; height: 40px; } 50% { opacity: 1; height: 60px; } }
+
+        section { padding: 8rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-label { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: block; }
+        .section-header h2 { font-size: clamp(2.5rem, 5vw, 4rem); color: var(--dark); margin-bottom: 1.5rem; font-weight: 300; line-height: 1.2; }
+        .section-header p { color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto; font-weight: 300; }
+
+        .philosophy { background: var(--cream); }
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .philosophy-image { position: relative; }
+        .philosophy-image img { width: 100%; height: 600px; object-fit: cover; border-radius: 2px; }
+        .philosophy-image::before { content: ''; position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px; border: 1px solid var(--gold); z-index: -1; border-radius: 2px; }
+        .elevation-badge { position: absolute; bottom: 30px; right: -20px; background: var(--dark); color: var(--gold); padding: 1.5rem 2rem; font-family: 'Cormorant Garamond', serif; font-size: 2rem; line-height: 1; }
+        .elevation-badge small { display: block; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 0.5rem; color: rgba(255,255,255,0.6); }
+        .philosophy-content h3 { font-size: 2.5rem; font-weight: 300; color: var(--dark); margin-bottom: 2rem; line-height: 1.2; }
+        .philosophy-content p { color: var(--text-light); margin-bottom: 1.5rem; font-size: 1.05rem; font-weight: 300; line-height: 1.8; }
+        .philosophy-quote { margin-top: 3rem; padding-left: 2rem; border-left: 2px solid var(--gold); }
+        .philosophy-quote p { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: var(--dark); margin: 0; }
+        .philosophy-quote cite { display: block; margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-light); font-style: normal; letter-spacing: 2px; text-transform: uppercase; }
+
+        .process { background: linear-gradient(180deg, var(--charcoal) 0%, var(--dark) 100%); color: #fff; position: relative; overflow: hidden; }
+        .process::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover; opacity: 0.15; }
+        .process .section-header h2 { color: #fff; }
+        .process .section-header p { color: rgba(255,255,255,0.5); }
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; z-index: 2; }
+        .process-step { text-align: center; padding: 2rem 1.5rem; border: 1px solid var(--border); transition: all 0.4s; position: relative; background: rgba(10,10,10,0.5); }
+        .process-step::before { content: attr(data-step); position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; background: var(--gold); color: var(--dark); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; }
+        .process-step:hover { border-color: var(--gold); background: rgba(201, 169, 110, 0.05); }
+        .process-step h4 { font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; margin-top: 0.5rem; }
+        .process-step p { color: rgba(255,255,255,0.6); font-size: 0.95rem; font-weight: 300; line-height: 1.7; }
+
+        .collection { background: var(--dark); color: #fff; position: relative; overflow: hidden; }
+        .collection::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 L100 100 L0 100 Z" fill="none" stroke="rgba(201,169,110,0.03)" stroke-width="0.5"/></svg>'); background-size: 200px; opacity: 0.5; }
+        .collection .section-header h2 { color: #fff; }
+        .collection .section-header p { color: rgba(255,255,255,0.5); }
+        .beers-showcase { display: flex; flex-direction: column; gap: 4rem; position: relative; z-index: 2; }
+        .beer-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding: 3rem 0; border-bottom: 1px solid var(--border); }
+        .beer-showcase:last-child { border-bottom: none; }
+        .beer-showcase:nth-child(even) { direction: rtl; }
+        .beer-showcase:nth-child(even) > * { direction: ltr; }
+        .beer-showcase-image { position: relative; height: 500px; overflow: hidden; border-radius: 2px; }
+        .beer-showcase-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+        .beer-showcase:hover .beer-showcase-image img { transform: scale(1.05); }
+        .elevation-tag { position: absolute; top: 30px; left: 30px; background: rgba(10, 10, 10, 0.9); border: 1px solid var(--gold); padding: 1rem 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--gold); line-height: 1; }
+        .elevation-tag small { display: block; font-family: 'Inter', sans-serif; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+        .beer-showcase-info { padding: 2rem; }
+        .beer-showcase-info .style { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: block; }
+        .beer-showcase-info h3 { font-size: 3rem; font-weight: 300; margin-bottom: 1.5rem; line-height: 1.1; }
+        .beer-showcase-info .description { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+        .beer-specs { display: flex; gap: 3rem; margin-bottom: 2.5rem; padding: 1.5rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .spec { text-align: left; }
+        .spec-value { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+        .spec-label { font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 0.5rem; }
+        .beer-price-buy { display: flex; align-items: center; gap: 2rem; }
+        .beer-price-buy .price { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: #fff; }
+        .beer-price-buy .price span { font-size: 1rem; color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif; }
+        .buy-btn { background: var(--gold); color: var(--dark); border: none; padding: 1rem 2.5rem; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .buy-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201, 169, 110, 0.2); }
+
+        .elevation-concept { background: var(--cream); padding: 6rem 2rem; }
+        .elevation-visual { display: flex; justify-content: center; align-items: flex-end; gap: 4rem; margin-top: 4rem; min-height: 400px; position: relative; }
+        .elevation-visual::before { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+        .elevation-bar { display: flex; flex-direction: column; align-items: center; gap: 1rem; position: relative; }
+        .elevation-bar .bar { width: 80px; background: linear-gradient(to top, var(--gold-dark), var(--gold)); border-radius: 2px 2px 0 0; position: relative; transition: all 0.6s; }
+        .elevation-bar:hover .bar { filter: brightness(1.2); }
+        .elevation-bar .height-label { position: absolute; top: -30px; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); }
+        .elevation-bar .beer-name { font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); margin-top: 1rem; text-align: center; }
+        .elevation-bar .style-name { font-size: 0.75rem; color: var(--text-light); margin-top: 0.3rem; }
+        .bar-900 { height: 120px; }
+        .bar-1500 { height: 200px; }
+        .bar-2500 { height: 320px; }
+
+        .experience { background: linear-gradient(180deg, var(--charcoal) 0%, var(--dark) 100%); color: #fff; position: relative; overflow: hidden; }
+        .experience::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80') center/cover; opacity: 0.1; }
+        .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; position: relative; z-index: 2; }
+        .experience-card { text-align: center; padding: 3rem 2rem; border: 1px solid var(--border); transition: all 0.4s; position: relative; overflow: hidden; background: rgba(10,10,10,0.3); }
+        .experience-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s; }
+        .experience-card:hover::before { transform: scaleX(1); }
+        .experience-card:hover { border-color: var(--gold); background: rgba(201, 169, 110, 0.03); }
+        .experience-icon { width: 60px; height: 60px; margin: 0 auto 1.5rem; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; transform: rotate(45deg); }
+        .experience-icon svg { width: 24px; height: 24px; stroke: var(--gold); transform: rotate(-45deg); }
+        .experience-card h3 { font-size: 1.5rem; font-weight: 400; margin-bottom: 1rem; }
+        .experience-card p { color: rgba(255,255,255,0.5); font-size: 0.95rem; font-weight: 300; line-height: 1.7; }
+
+        .atmosphere { background: var(--cream); padding: 0; }
+        .atmosphere-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .atmosphere-item { position: relative; height: 400px; overflow: hidden; }
+        .atmosphere-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+        .atmosphere-item:hover img { transform: scale(1.1); }
+        .atmosphere-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.7), transparent); opacity: 0; transition: opacity 0.4s; }
+        .atmosphere-item:hover::after { opacity: 1; }
+        .atmosphere-label { position: absolute; bottom: 2rem; left: 2rem; color: #fff; font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; z-index: 2; opacity: 0; transform: translateY(20px); transition: all 0.4s; }
+        .atmosphere-item:hover .atmosphere-label { opacity: 1; transform: translateY(0); }
+
+        .visit { background: var(--cream); }
+        .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; }
+        .visit-image { position: relative; min-height: 600px; }
+        .visit-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .visit-info { padding: 5rem; display: flex; flex-direction: column; justify-content: center; background: #fff; }
+        .visit-info h3 { font-size: 2.5rem; font-weight: 300; margin-bottom: 2rem; color: var(--dark); }
+        .visit-detail { display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #eee; }
+        .visit-detail:last-of-type { border-bottom: none; }
+        .visit-detail-icon { width: 50px; height: 50px; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .visit-detail-icon svg { width: 20px; height: 20px; stroke: var(--gold); }
+        .visit-detail-content h4 { font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; font-weight: 500; }
+        .visit-detail-content p { color: var(--text-light); font-size: 1rem; line-height: 1.6; }
+        .visit-detail-content a { color: var(--dark); text-decoration: none; border-bottom: 1px solid var(--gold); transition: color 0.3s; }
+        .visit-detail-content a:hover { color: var(--gold); }
+
+        footer { background: var(--darker); color: #fff; padding: 6rem 2rem 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-brand .logo { font-size: 1.4rem; margin-bottom: 1.5rem; display: inline-block; }
+        .footer-brand p { color: rgba(255,255,255,0.4); font-size: 0.95rem; line-height: 1.8; font-weight: 300; max-width: 300px; }
+        .footer-column h4 { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 500; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.8rem; }
+        .footer-column a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; font-weight: 300; }
+        .footer-column a:hover { color: var(--gold); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.8rem; letter-spacing: 1px; }
+        .social { display: flex; gap: 1rem; }
+        .social a { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .social a:hover { border-color: var(--gold); background: var(--gold); }
+        .social a svg { width: 16px; height: 16px; stroke: rgba(255,255,255,0.6); transition: stroke 0.3s; }
+        .social a:hover svg { stroke: var(--dark); }
+
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,10,10,0.85); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .cart-overlay.active { display: flex; }
+        .cart-modal { background: var(--cream); width: 90%; max-width: 600px; max-height: 85vh; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+        .cart-modal::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+        .cart-header { padding: 2rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h3 { font-size: 1.5rem; color: var(--dark); font-weight: 400; }
+        .close-cart { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-light); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .close-cart:hover { color: var(--dark); background: #eee; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 1rem 2rem; }
+        .cart-item { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid #eee; }
+        .cart-item-img { width: 70px; height: 70px; object-fit: cover; border-radius: 2px; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 1.1rem; color: var(--dark); margin-bottom: 0.3rem; font-weight: 500; }
+        .cart-item-info p { font-size: 0.85rem; color: var(--text-light); }
+        .cart-item-qty { display: flex; align-items: center; gap: 1rem; }
+        .qty-btn { width: 32px; height: 32px; border: 1px solid #ddd; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; }
+        .qty-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+        .cart-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--dark); min-width: 100px; text-align: right; }
+        .remove-item { background: none; border: none; color: #ccc; cursor: pointer; padding: 0.5rem; transition: color 0.2s; font-size: 1.2rem; }
+        .remove-item:hover { color: #c44; }
+        .cart-footer { padding: 2rem; border-top: 1px solid #eee; background: #fff; }
+        .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .cart-total span { font-size: 1rem; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; }
+        .cart-total strong { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--dark); }
+        .checkout-btn { width: 100%; padding: 1.2rem; background: var(--gold); color: var(--dark); border: none; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .checkout-btn:hover { background: var(--gold-light); }
+        .empty-cart { text-align: center; padding: 4rem 2rem; color: var(--text-light); }
+        .empty-cart svg { width: 50px; height: 50px; stroke: #ddd; margin-bottom: 1rem; }
+
+        .checkout-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,10,10,0.9); z-index: 2001; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .checkout-overlay.active { display: flex; }
+        .checkout-form-container { background: var(--cream); width: 90%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 3rem; position: relative; }
+        .checkout-form-container::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+        .checkout-form-container h3 { font-size: 2rem; margin-bottom: 2rem; color: var(--dark); font-weight: 400; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); font-weight: 500; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 1rem; border: 1px solid #ddd; background: #fff; font-family: 'Inter', sans-serif; font-size: 1rem; transition: border-color 0.3s; border-radius: 0; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--gold); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .delivery-options { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .delivery-option { flex: 1; padding: 1.2rem; border: 1px solid #ddd; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .delivery-option.active { border-color: var(--gold); background: rgba(201, 169, 110, 0.05); }
+        .delivery-option h4 { font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--dark); }
+        .delivery-option p { font-size: 0.8rem; color: var(--text-light); }
+
+        .notification { position: fixed; top: 100px; right: 2rem; background: var(--dark); color: #fff; padding: 1.2rem 2rem; display: flex; align-items: center; gap: 1rem; z-index: 3000; transform: translateX(400px); transition: transform 0.5s ease; border-left: 3px solid var(--gold); }
+        .notification.show { transform: translateX(0); }
+        .notification svg { width: 20px; height: 20px; stroke: var(--gold); }
+
+        .fade-in { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .philosophy-grid, .visit-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .beer-showcase { grid-template-columns: 1fr; gap: 2rem; }
+            .beer-showcase:nth-child(even) { direction: ltr; }
+            .beer-showcase-image { height: 350px; }
+            .experience-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .elevation-visual { gap: 2rem; }
+            .elevation-bar .bar { width: 50px; }
+            .atmosphere-grid { grid-template-columns: repeat(2, 1fr); }
+            .atmosphere-item { height: 300px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--dark); flex-direction: column; padding: 2rem; gap: 1.5rem; }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .visit-info { padding: 3rem 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            section { padding: 5rem 1.5rem; }
+            .nav-container { padding: 0 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .atmosphere-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Пик</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#philosophy">Философия</a></li>
+                <li><a href="#process">Процесс</a></li>
+                <li><a href="#collection">Коллекция</a></li>
+                <li><a href="#experience">Бар</a></li>
+                <li><a href="#visit">Визит</a></li>
+                <li><button class="cart-btn" onclick="toggleCart()">Корзина <span class="cart-count" id="cartCount">0</span></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-elevation">Высота 1988 м</div>
+            <h1>Пик 1988 <span>Крафтовая пивоварня · Алматы</span></h1>
+            <p class="hero-tagline">«Чем выше ожидания, тем лучше пиво»</p>
+            <div class="hero-btns">
+                <a href="#collection" class="btn btn-primary">Коллекция пива</a>
+                <a href="#visit" class="btn btn-outline">Забронировать стол</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Листайте вниз</span>
+        </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="philosophy" id="philosophy">
+        <div class="container">
+            <div class="philosophy-grid fade-in">
+                <div class="philosophy-image">
+                    <img src="https://images.unsplash.com/photo-1575037614876-c38a4c44f5bd?w=800&q=80" alt="Пивоварня Пик 1988">
+                    <div class="elevation-badge">
+                        1988
+                        <small>метров над уровнем моря</small>
+                    </div>
+                </div>
+                <div class="philosophy-content">
+                    <span class="section-label">Философия</span>
+                    <h3>Высота вкуса</h3>
+                    <p>Пиво начинается задолго до первого глотка. Оно рождается из воды, солода, хмеля и времени. Мы не стремимся создавать десятки сортов ради разнообразия. Вместо этого мы сосредоточены на качестве каждой варки, характере каждого напитка и впечатлениях каждого гостя.</p>
+                    <p>Вдохновляясь горами, окружающими Алматы, мы создаём пиво, которое объединяет людей за одним столом, помогает замедлиться и насладиться моментом.</p>
+                    <div class="philosophy-quote">
+                        <p>«Чем выше ожидания — тем лучше пиво»</p>
+                        <cite>— Философия Пик 1988</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Процесс</span>
+                <h2>От идеи до бокала</h2>
+                <p>Мы верим, что хорошее пиво не требует компромиссов. Небольшие партии, отборные ингредиенты и внимание к деталям позволяют создавать напитки с собственным характером и историей.</p>
+            </div>
+            <div class="process-steps fade-in">
+                <div class="process-step" data-step="1">
+                    <h4>Вода</h4>
+                    <p>Ледниковая вода из предгорий Заилийского Алатау. Чистота, которая ощущается в каждом глотке.</p>
+                </div>
+                <div class="process-step" data-step="2">
+                    <h4>Солод</h4>
+                    <p>Отборный казахстанский солод. Каждая партия проходит строгий контроль качества.</p>
+                </div>
+                <div class="process-step" data-step="3">
+                    <h4>Хмель</h4>
+                    <p>Тщательно отобранные сорта хмеля из лучших мировых плантаций для идеального баланса.</p>
+                </div>
+                <div class="process-step" data-step="4">
+                    <h4>Время</h4>
+                    <p>Никаких ускорителей. Только терпение, температура и мастерство пивовара.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 4rem; position: relative; z-index: 2;">
+                <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: rgba(255,255,255,0.6);">Каждая варка — ещё один шаг к вершине.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Коллекция</span>
+                <h2>Наше пиво</h2>
+                <p>Наша коллекция начинается с нескольких сортов, но каждый из них отражает философию пивоварни: баланс, качество и индивидуальность. От лёгких освежающих элей до насыщенных сортов с глубоким солодовым характером — каждое пиво создаётся небольшими партиями и подаётся максимально свежим. Откройте свою высоту вкуса.</p>
+            </div>
+            <div class="beers-showcase" id="beersShowcase"></div>
+        </div>
+    </section>
+
+    <!-- Elevation Concept -->
+    <section class="elevation-concept">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Концепция высоты</span>
+                <h2>Высота определяет характер</h2>
+                <p>Мы не случайно выбрали цифры. Каждая отражает сложность сорта и уровень ожиданий, которые он оправдывает.</p>
+            </div>
+            <div class="elevation-visual fade-in">
+                <div class="elevation-bar">
+                    <div class="bar bar-900"><span class="height-label">900</span></div>
+                    <div class="beer-name">Северный склон</div>
+                    <div class="style-name">Pale Ale — Лёгкий старт</div>
+                </div>
+                <div class="elevation-bar">
+                    <div class="bar bar-1500"><span class="height-label">1500</span></div>
+                    <div class="beer-name">Вершина</div>
+                    <div class="style-name">IPA — Серьёзный выбор</div>
+                </div>
+                <div class="elevation-bar">
+                    <div class="bar bar-2500"><span class="height-label">2500</span></div>
+                    <div class="beer-name">Тёмный перевал</div>
+                    <div class="style-name">Porter — Вершина мастерства</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / Bar -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Бар</span>
+                <h2 style="color: #fff;">Место встречи</h2>
+                <p style="color: rgba(255,255,255,0.5);">ПИК 1988 — это не только пивоварня, но и пространство для общения, отдыха и новых впечатлений. Место, где встречаются горы, люди и хорошее пиво.</p>
+            </div>
+            <div class="experience-grid fade-in">
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Панорамный зал</h3>
+                    <p>Вид на горы через панорамное остекление. Вечером — огни города на фоне силуэтов вершин. Тёплая атмосфера и внимание к деталям делают каждый визит особенным.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Дегустационные сеты</h3>
+                    <p>Пробуйте все три высоты в одном сете. Наш сомелье расскажет историю каждого сорта и поможет найти вашу высоту вкуса.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>Экскурсии по пивоварне</h3>
+                    <p>Каждую субботу — экскурсии с дегустацией. Увидьте, как рождается пиво Пик 1988, и почувствуйте разницу свежей варки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atmosphere Gallery -->
+    <section class="atmosphere">
+        <div class="atmosphere-grid">
+            <div class="atmosphere-item">
+                <img src="https://images.unsplash.com/photo-1575037614876-c38a4c44f5bd?w=600&q=80" alt="Пивоварня">
+                <span class="atmosphere-label">Пивоварня</span>
+            </div>
+            <div class="atmosphere-item">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Процесс варки">
+                <span class="atmosphere-label">Процесс</span>
+            </div>
+            <div class="atmosphere-item">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Барная стойка">
+                <span class="atmosphere-label">Бар</span>
+            </div>
+            <div class="atmosphere-item">
+                <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80" alt="Атмосфера">
+                <span class="atmosphere-label">Атмосфера</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit" id="visit">
+        <div class="visit-grid">
+            <div class="visit-image">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80" alt="Интерьер бара Пик 1988">
+            </div>
+            <div class="visit-info fade-in">
+                <span class="section-label">Визит</span>
+                <h3>Приходите в гости</h3>
+                <div class="visit-detail">
+                    <div class="visit-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="visit-detail-content">
+                        <h4>Адрес</h4>
+                        <p>Алматы, мкр. Медеу, ул. Высотная, 19<br><small style="color: var(--text-light);">Рядом с нижней станцией канатной дороги</small></p>
+                    </div>
+                </div>
+                <div class="visit-detail">
+                    <div class="visit-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="visit-detail-content">
+                        <h4>Часы работы</h4>
+                        <p>Вторник — Четверг: 16:00 — 00:00<br>Пятница — Суббота: 16:00 — 02:00<br>Воскресенье: 14:00 — 23:00<br><small style="color: var(--text-light);">Понедельник — выходной</small></p>
+                    </div>
+                </div>
+                <div class="visit-detail">
+                    <div class="visit-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div class="visit-detail-content">
+                        <h4>Контакты</h4>
+                        <p><a href="tel:+77001234588">+7 (700) 123-45-88</a><br><a href="mailto:hello@peak1988.kz">hello@peak1988.kz</a></p>
+                    </div>
+                </div>
+                <div class="visit-detail">
+                    <div class="visit-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div class="visit-detail-content">
+                        <h4>Бронирование</h4>
+                        <p>Рекомендуем бронировать столики заранее, особенно на выходные. Для групп от 6 человек — специальные условия.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Пик</a>
+                    <p>Крафтовая пивоварня в Алматы. Варим на высоте 1988 метров, не опускаем планку ниже.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#philosophy">О нас</a></li>
+                        <li><a href="#process">Процесс</a></li>
+                        <li><a href="#collection">Пиво</a></li>
+                        <li><a href="#experience">Бар</a></li>
+                        <li><a href="#visit">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Пиво</h4>
+                    <ul>
+                        <li><a href="#" onclick="scrollToBeer(0); return false;">900 Pale Ale</a></li>
+                        <li><a href="#" onclick="scrollToBeer(1); return false;">1500 IPA</a></li>
+                        <li><a href="#" onclick="scrollToBeer(2); return false;">2500 Porter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Соцсети</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Telegram</a></li>
+                        <li><a href="#">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Пик 1988. Все права защищены.</p>
+                <div class="social">
+                    <a href="#" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+                    <a href="#" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
+        <div class="cart-modal" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <h3>Ваш заказ</h3>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <p>Корзина пуста</p>
+                </div>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display: none;">
+                <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₸</strong></div>
+                <button class="checkout-btn" onclick="showCheckout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckout(event)">
+        <div class="checkout-form-container" onclick="event.stopPropagation()">
+            <h3>Оформление заказа</h3>
+            <button class="close-cart" onclick="closeCheckout()" style="position: absolute; top: 2rem; right: 2rem;">✕</button>
+            <div class="delivery-options">
+                <div class="delivery-option active" onclick="selectDelivery(this, 'delivery')"><h4>Доставка</h4><p>По Алматы</p></div>
+                <div class="delivery-option" onclick="selectDelivery(this, 'pickup')"><h4>Самовывоз</h4><p>Из бара</p></div>
+            </div>
+            <div class="form-group"><label>Имя</label><input type="text" placeholder="Ваше имя" id="customerName"></div>
+            <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" id="customerPhone"></div>
+            <div class="form-group" id="addressGroup"><label>Адрес доставки</label><input type="text" placeholder="Улица, дом, квартира" id="customerAddress"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Дата</label><input type="date" id="deliveryDate"></div>
+                <div class="form-group"><label>Время</label><select id="deliveryTime"><option>14:00 — 16:00</option><option>16:00 — 18:00</option><option>18:00 — 20:00</option><option>20:00 — 22:00</option></select></div>
+            </div>
+            <div class="form-group"><label>Комментарий</label><textarea rows="2" placeholder="Пожелания к заказу..." id="customerComment"></textarea></div>
+            <div class="cart-total" style="margin: 2rem 0;"><span>К оплате</span><strong id="checkoutTotal" style="font-size: 2rem;">0 ₸</strong></div>
+            <button class="checkout-btn" onclick="submitOrder()">Подтвердить заказ</button>
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-light);">Менеджер свяжется с вами для подтверждения</p>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="notificationText">Добавлено в корзину</span>
+    </div>
+
+    <script>
+        // Beer Data
+        const beers = [
+            {
+                id: 1,
+                name: "Северный склон 900",
+                style: "Pale Ale",
+                elevation: "900",
+                abv: "5.2%",
+                ibu: "35",
+                volume: "0.5л",
+                price: 1400,
+                description: "Лёгкий, сбалансированный эль с нотами тропических фруктов и карамельного солода. Лёгкий старт в мир крафта. Сбалансированный солодовый профиль с умеренной хмелевой горечью. Нотки цитруса и лёгких тропических фруктов. Идеально для тех, кто только начинает знакомство с крафтовым пивом или предпочитает умеренный, освежающий вкус.",
+                image: "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=800&q=80",
+                color: "Светлое золотистое"
+            },
+            {
+                id: 2,
+                name: "Вершина 1500",
+                style: "IPA",
+                elevation: "1500",
+                abv: "6.8%",
+                ibu: "60",
+                volume: "0.5л",
+                price: 1700,
+                description: "Яркий аромат цитрусов и хвои, выразительная хмелевая горечь и долгое освежающее послевкусие. Серьёзный выбор для ценителей. Мощный хмелевой аромат с доминантой грейпфрута, сосны и лёгкой смолистости. Многослойный вкус с выраженной горечью и сухим послевкусием. Для тех, кто знает толк в хмеле и не боится высоты.",
+                image: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=800&q=80",
+                color: "Янтарное"
+            },
+            {
+                id: 3,
+                name: "Тёмный перевал 2500",
+                style: "Porter",
+                elevation: "2500",
+                abv: "7.5%",
+                ibu: "30",
+                volume: "0.5л",
+                price: 1900,
+                description: "Богатый вкус шоколада, кофе и обжаренного солода с мягким бархатистым финишем. Вершина нашей коллекции. Насыщенный тёмный эль с комплексным букетом: обжаренный кофе, горький шоколад, карамель, сухофрукты и лёгкая дымность. Кремовая текстура, долгое, тёплое послевкусие. Пиво для размышлений у камина с видом на горы.",
+                image: "https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?w=800&q=80",
+                color: "Тёмно-коричневое"
+            }
+        ];
+
+        let cart = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBeers();
+            setupScrollAnimation();
+            setupNavbar();
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('deliveryDate');
+            if (dateInput) { dateInput.value = today; dateInput.min = today; }
+        });
+
+        function renderBeers() {
+            const container = document.getElementById('beersShowcase');
+            container.innerHTML = beers.map((beer, index) => `
+                <div class="beer-showcase fade-in" data-beer-index="${index}">
+                    <div class="beer-showcase-image">
+                        <img src="${beer.image}" alt="${beer.name}" loading="lazy">
+                        <div class="elevation-tag">${beer.elevation}<small>метров</small></div>
+                    </div>
+                    <div class="beer-showcase-info">
+                        <span class="style">${beer.style}</span>
+                        <h3>${beer.name}</h3>
+                        <p class="description">${beer.description}</p>
+                        <div class="beer-specs">
+                            <div class="spec"><div class="spec-value">${beer.abv}</div><div class="spec-label">Крепость</div></div>
+                            <div class="spec"><div class="spec-value">${beer.ibu}</div><div class="spec-label">Горечь</div></div>
+                            <div class="spec"><div class="spec-value">${beer.volume}</div><div class="spec-label">Объём</div></div>
+                            <div class="spec"><div class="spec-value">${beer.color}</div><div class="spec-label">Цвет</div></div>
+                        </div>
+                        <div class="beer-price-buy">
+                            <div class="price">${beer.price.toLocaleString()} <span>₸</span></div>
+                            <button class="buy-btn" onclick="addToCart(${beer.id})">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function scrollToBeer(index) {
+            const beer = document.querySelector(`[data-beer-index="${index}"]`);
+            if (beer) { beer.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }
+
+        function addToCart(beerId) {
+            const beer = beers.find(b => b.id === beerId);
+            const existing = cart.find(item => item.id === beerId);
+            if (existing) { existing.qty++; } else { cart.push({ ...beer, qty: 1 }); }
+            updateCart();
+            showNotification(`${beer.name} добавлен в корзину`);
+            const btn = event.target;
+            btn.textContent = 'Добавлено ✓';
+            btn.style.background = '#2d5a3d';
+            btn.style.color = '#fff';
+            setTimeout(() => { btn.textContent = 'В корзину'; btn.style.background = ''; btn.style.color = ''; }, 1500);
+        }
+
+        function updateCart() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<div class="empty-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><p>Корзина пуста</p></div>`;
+                cartFooter.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-info"><h4>${item.name}</h4><p>${item.volume} · ${item.price.toLocaleString()} ₸</p></div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                        <div class="cart-item-price">${(item.price * item.qty).toLocaleString()} ₸</div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+                    </div>
+                `).join('');
+                cartFooter.style.display = 'block';
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('cartTotal').textContent = total.toLocaleString() + ' ₸';
+            document.getElementById('checkoutTotal').textContent = total.toLocaleString() + ' ₸';
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) { item.qty += delta; if (item.qty <= 0) removeFromCart(id); else updateCart(); }
+        }
+
+        function removeFromCart(id) { cart = cart.filter(i => i.id !== id); updateCart(); }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('cartOverlay').classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeCart(e) { if (e.target === e.currentTarget) toggleCart(); }
+
+        function showCheckout() { toggleCart(); document.getElementById('checkoutOverlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+
+        function closeCheckout(e) { if (!e || e.target === e.currentTarget) { document.getElementById('checkoutOverlay').classList.remove('active'); document.body.style.overflow = ''; } }
+
+        function selectDelivery(el, type) {
+            document.querySelectorAll('.delivery-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('addressGroup').style.display = type === 'delivery' ? 'block' : 'none';
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            if (!name || !phone) { showNotification('Пожалуйста, заполните имя и телефон', true); return; }
+            showNotification('Заказ оформлен! Менеджер свяжется с вами.');
+            cart = []; updateCart(); closeCheckout();
+        }
+
+        function showNotification(text, isError) {
+            const notif = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = text;
+            notif.style.borderLeftColor = isError ? '#c44' : 'var(--gold)';
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+
+        function setupScrollAnimation() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        function setupNavbar() {
+            window.addEventListener('scroll', () => {
+                document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+            });
+        }
+    </script>
+</body>
+</html>
